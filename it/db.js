@@ -292,8 +292,9 @@ const DB_GRUPPI_GPU_HOME = DB_GRUPPI_GPU.concat([["Inserimento manuale", "manual
 /* ------------------------------------------------------------
    MODELLI AI
    p   = parametri in miliardi
-   dim = dimensione del file Q4_K_M in GB
-   ram = RAM richiesta in GB (con contesto da 2048 token)
+   dim = dimensione indicativa del payload modello Q4_K_M in GB; per i
+         modelli visivi può includere il proiettore separato
+   ram = budget RAM stimato in GB (con contesto da 2048 token)
    mc  = soglia CPU interna (0-100) usata come filtro euristico, non
          un requisito del produttore né una misura oggettiva di usabilità.
          La stima di memoria considera un contesto di riferimento; il
@@ -307,7 +308,7 @@ const DB_MODELLI = [
   { n: "SmolLM2 1.7B Instruct",   f: "SmolLM",   p: 1.7, dim: 1.2, ram: 2.0,  mc: 12, t: "Testo",        d: "Variante instruct di piccola taglia; controlla lingua e qualità nel tuo caso." },
   { n: "Qwen3 1.7B",              f: "Qwen",     p: 1.7, dim: 1.2, ram: 2.0,  mc: 12, t: "Testo",        d: "Modello di testo compatto; funzioni di ragionamento e qualità dipendono da modalità, versione e richiesta." },
   { n: "Granite 3.3 2B Instruct", f: "Granite",  p: 2.0, dim: 1.5, ram: 2.5,  mc: 12, t: "Testo",        d: "Variante instruct della famiglia Granite; licenza e specifiche vanno verificate." },
-  { n: "Ministral 3B",            f: "Mistral",  p: 3.0, dim: 1.9, ram: 3.0,  mc: 12, t: "Testo",        d: "Modello della famiglia Mistral; controlla la versione e i requisiti effettivi." },
+  { n: "Ministral 3 3B",          f: "Mistral",  p: 3.8, dim: 3.0, ram: 5.0,  mc: 12, t: "Testo / Visione", d: "Modello linguistico da 3,4B con encoder visivo da 0,4B; l'input di immagini richiede runtime e proiettore compatibili. Ollama indica il tag per la versione 0.13.1." },
   { n: "Qwen2.5 3B",              f: "Qwen",     p: 3.1, dim: 1.9, ram: 3.2,  mc: 12, t: "Testo",        d: "Modello di testo di piccola taglia; prova le richieste nella lingua desiderata." },
   { n: "Llama 3.2 3B Instruct",   f: "Llama",    p: 3.2, dim: 2.0, ram: 3.2,  mc: 12, t: "Testo",        d: "Variante instruct della famiglia Llama 3.2." },
   { n: "Phi-4-mini-instruct",     f: "Phi",      p: 3.8, dim: 2.5, ram: 4.0,  mc: 20, t: "Testo",        d: "Variante istruita; qualità nei compiti numerici e logici da verificare con richieste rappresentative." },

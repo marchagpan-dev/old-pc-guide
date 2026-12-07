@@ -59,7 +59,7 @@ const TAG_OLLAMA = {
   "SmolLM2 1.7B Instruct": "smollm2:1.7b",
   "Qwen3 1.7B": "qwen3:1.7b",
   "Granite 3.3 2B Instruct": "granite3.3:2b",
-  "Ministral 3B": "ministral:3b",
+  "Ministral 3 3B": "ministral-3:3b",
   "Qwen2.5 3B": "qwen2.5:3b",
   "Llama 3.2 3B Instruct": "llama3.2:3b",
   "Phi-4-mini-instruct": "phi4-mini",

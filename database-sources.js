@@ -50,7 +50,7 @@
     "SmolLM2 1.7B Instruct": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
     "Qwen3 1.7B": "Qwen/Qwen3-1.7B",
     "Granite 3.3 2B Instruct": "ibm-granite/granite-3.3-2b-instruct",
-    "Ministral 3B": "mistralai/Ministral-3B-Instruct-2410",
+    "Ministral 3 3B": "mistralai/Ministral-3-3B-Instruct-2512",
     "Qwen2.5 3B": "Qwen/Qwen2.5-3B",
     "Llama 3.2 3B Instruct": "meta-llama/Llama-3.2-3B-Instruct",
     "Phi-4-mini-instruct": "microsoft/Phi-4-mini-instruct",
@@ -163,19 +163,41 @@
       addMetadata(record, noExactSource("No exact model card was identified.", "Non è stata individuata una model card precisa."));
       continue;
     }
-    const restricted = repo === "mistralai/Ministral-3B-Instruct-2410"
-      || repo.startsWith("meta-llama/")
+    const restricted = repo.startsWith("meta-llama/")
       || repo.startsWith("google/gemma-3-");
+    const sources = [{ url: "https://huggingface.co/" + repo, title: repo + " model card" }];
+    let sourceNoteEn = restricted
+      ? "Official model repository; access approval or acceptance of its terms may be required. File size and RAM estimates remain site estimates."
+      : "Official model card for identity and parameter count; file size, quantization and RAM estimates remain site estimates.";
+    let sourceNoteIt = restricted
+      ? "Repository ufficiale; potrebbe essere necessario ottenere l'accesso o accettarne i termini. Dimensione file e RAM restano stime del sito."
+      : "Model card ufficiale per identità e parametri; dimensione file, quantizzazione e RAM restano stime del sito.";
+
+    if (record.n === "Ministral 3 3B") {
+      sources.push(
+        {
+          url: "https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512-GGUF/blob/main/Ministral-3-3B-Instruct-2512-Q4_K_M.gguf",
+          title: "Ministral 3 3B Q4_K_M GGUF (2.147 GB)"
+        },
+        {
+          url: "https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512-GGUF/blob/main/Ministral-3-3B-Instruct-2512-BF16-mmproj.gguf",
+          title: "Ministral 3 3B vision projector BF16 GGUF (0.842 GB)"
+        },
+        {
+          url: "https://ollama.com/library/ministral-3:3b",
+          title: "Ollama Ministral 3 3B tag and runtime requirement"
+        }
+      );
+      sourceNoteEn = "Official model card and GGUF files verified. The Q4_K_M model file is 2.147 GB; the separate BF16 vision projector is 0.842 GB (2.989 GB combined, shown as 3.0 GB). The 5.0 GB RAM budget follows the catalog's comparable Qwen2.5-VL 3B profile for a 2,048-token context; it is an estimate and excludes a universal OS/app reserve. Ollama lists the tag as requiring version 0.13.1, noted as pre-release on its page when checked.";
+      sourceNoteIt = "Model card ufficiale e file GGUF verificati. Il file modello Q4_K_M è di 2,147 GB; il proiettore visivo BF16 separato è di 0,842 GB (2,989 GB complessivi, mostrati come 3,0 GB). Il budget RAM di 5,0 GB segue il profilo comparabile Qwen2.5-VL 3B del catalogo per un contesto di 2.048 token: è una stima e non include una riserva universale per sistema e app. Al controllo, la pagina Ollama indicava il tag per la versione 0.13.1, segnalata come pre-release.";
+    }
+
     addMetadata(record, {
-      sources: [{ url: "https://huggingface.co/" + repo, title: repo + " model card" }],
+      sources,
       sourceChecked: CHECKED_ON,
       sourceStatus: restricted ? "restricted" : "official",
-      sourceNoteEn: restricted
-        ? "Official model repository; access approval or acceptance of its terms may be required. File size and RAM estimates remain site estimates."
-        : "Official model card for identity and parameter count; file size, quantization and RAM estimates remain site estimates.",
-      sourceNoteIt: restricted
-        ? "Repository ufficiale; potrebbe essere necessario ottenere l'accesso o accettarne i termini. Dimensione file e RAM restano stime del sito."
-        : "Model card ufficiale per identità e parametri; dimensione file, quantizzazione e RAM restano stime del sito."
+      sourceNoteEn,
+      sourceNoteIt
     });
   }
 
