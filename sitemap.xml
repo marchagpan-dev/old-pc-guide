@@ -2,6 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://oldpcguide.com/</loc><changefreq>monthly</changefreq><priority>1.0</priority></url>
   <url><loc>https://oldpcguide.com/linux-old-pcs/</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://oldpcguide.com/windows-10-esu/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://oldpcguide.com/lm-studio-old-pc/</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://oldpcguide.com/best-local-ai-models/</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://oldpcguide.com/models/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
@@ -14,6 +15,7 @@
   <url><loc>https://oldpcguide.com/ollama-vs-lm-studio/</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://oldpcguide.com/it/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://oldpcguide.com/it/linux-per-pc-datati/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://oldpcguide.com/it/windows-10-esu/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://oldpcguide.com/it/lm-studio-pc-vecchio/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://oldpcguide.com/it/migliori-modelli-ai-locali/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://oldpcguide.com/it/ollama-vs-lm-studio/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
