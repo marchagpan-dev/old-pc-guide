@@ -308,7 +308,7 @@ const DB_MODELLI = [
   { n: "SmolLM2 1.7B Instruct",   f: "SmolLM",   p: 1.7, dim: 1.2, ram: 2.0,  mc: 12, t: "Text",        d: "Small instruct variant; check language and quality in your case." },
   { n: "Qwen3 1.7B",              f: "Qwen",     p: 1.7, dim: 1.2, ram: 2.0,  mc: 12, t: "Text",        d: "Compact text model; reasoning functions and quality depend on the mode, version and request." },
   { n: "Granite 3.3 2B Instruct", f: "Granite",  p: 2.0, dim: 1.5, ram: 2.5,  mc: 12, t: "Text",        d: "Instruct variant of the Granite family; license and specifications must be checked." },
-  { n: "Ministral 3 3B",          f: "Mistral",  p: 3.8, dim: 3.0, ram: 5.0,  mc: 12, t: "Text / Vision", d: "3.4B language model with a 0.4B vision encoder; image input requires a compatible runtime and vision projector. Ollama lists this tag for version 0.13.1." },
+  { n: "Ministral 3 3B",          f: "Mistral",  p: 3.8, dim: 3.0, ram: 5.0,  mc: 12, t: "Text / Vision", d: "3.4B language model with a 0.4B vision encoder; image input requires a compatible runtime and vision projector. Requires Ollama 0.13.1 or later." },
   { n: "Qwen2.5 3B",              f: "Qwen",     p: 3.1, dim: 1.9, ram: 3.2,  mc: 12, t: "Text",        d: "Small text model; try the requests in the desired language." },
   { n: "Llama 3.2 3B Instruct",   f: "Llama",    p: 3.2, dim: 2.0, ram: 3.2,  mc: 12, t: "Text",        d: "Instruct variant of the Llama 3.2 family." },
   { n: "Phi-4-mini-instruct",     f: "Phi",      p: 3.8, dim: 2.5, ram: 4.0,  mc: 20, t: "Text",        d: "Instructed variant; quality on numerical and logical tasks to be verified with representative requests." },

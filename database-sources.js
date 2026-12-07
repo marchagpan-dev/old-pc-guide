@@ -188,8 +188,8 @@
           title: "Ollama Ministral 3 3B tag and runtime requirement"
         }
       );
-      sourceNoteEn = "Official model card and GGUF files verified. The Q4_K_M model file is 2.147 GB; the separate BF16 vision projector is 0.842 GB (2.989 GB combined, shown as 3.0 GB). The 5.0 GB RAM budget follows the catalog's comparable Qwen2.5-VL 3B profile for a 2,048-token context; it is an estimate and excludes a universal OS/app reserve. Ollama lists the tag as requiring version 0.13.1, noted as pre-release on its page when checked.";
-      sourceNoteIt = "Model card ufficiale e file GGUF verificati. Il file modello Q4_K_M è di 2,147 GB; il proiettore visivo BF16 separato è di 0,842 GB (2,989 GB complessivi, mostrati come 3,0 GB). Il budget RAM di 5,0 GB segue il profilo comparabile Qwen2.5-VL 3B del catalogo per un contesto di 2.048 token: è una stima e non include una riserva universale per sistema e app. Al controllo, la pagina Ollama indicava il tag per la versione 0.13.1, segnalata come pre-release.";
+      sourceNoteEn = "Official model card and GGUF files verified. The Q4_K_M model file is 2.147 GB; the separate BF16 vision projector is 0.842 GB (2.989 GB combined, shown as 3.0 GB). The 5.0 GB RAM budget follows the catalog's comparable Qwen2.5-VL 3B profile for a 2,048-token context; it is an estimate and excludes a universal OS/app reserve. Ollama lists the tag as requiring version 0.13.1 or later.";
+      sourceNoteIt = "Model card ufficiale e file GGUF verificati. Il file modello Q4_K_M è di 2,147 GB; il proiettore visivo BF16 separato è di 0,842 GB (2,989 GB complessivi, mostrati come 3,0 GB). Il budget RAM di 5,0 GB segue il profilo comparabile Qwen2.5-VL 3B del catalogo per un contesto di 2.048 token: è una stima e non include una riserva universale per sistema e app. Ollama indica che il tag richiede la versione 0.13.1 o successiva.";
     }
 
     addMetadata(record, {
