@@ -345,7 +345,7 @@ const DB_DISTRO = [
   { n: "Linux Mint XFCE",              s: 10, e: 999, top: 1, d: "Un'opzione semplice con desktop Xfce; spazio e compatibilità variano con versione, driver e macchina." },
   { n: "Xubuntu",                       s: 12, e: 999, d: "Desktop Xfce su base Ubuntu; controlla requisiti, supporto e compatibilità della versione scelta." },
   { n: "Lubuntu (LXQt, versione supportata)", s: 12, e: 999, d: "Desktop LXQt; controlla che la versione scaricata sia ancora nel periodo di supporto." },
-  { n: "Zorin OS 18.1 Lite",             s: 16, e: 999, d: "Desktop Xfce con interfaccia familiare; verifica requisiti e compatibilità della macchina." },
+  { n: "Zorin OS 18.1 Core",             s: 16, e: 999, d: "Edizione Core corrente di Zorin OS; verifica requisiti e compatibilità della macchina." },
   { n: "Debian stable (64 bit)",         s: 20, e: 999, d: "Sistema flessibile con diverse opzioni di desktop; requisiti e consumo dipendono dall'installazione." },
   { n: "Ubuntu LTS (64 bit)",            s: 26, e: 999, d: "Ampia documentazione e disponibilità di driver; controlla i requisiti della versione LTS corrente." },
   { n: "Fedora Workstation",            s: 44, e: 999, d: "Sistema con aggiornamenti frequenti; controlla supporto della scheda grafica e requisiti della release." },

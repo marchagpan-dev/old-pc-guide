@@ -86,8 +86,9 @@
   </section>
 
   <section class="card">
-    <h2>Verifiche di compatibilità e date delle fonti</h2>
-    <p class="desc">Ogni fonte elencata qui sotto è stata aperta e controllata il <b>7 dicembre 2026</b>. È la data della nostra verifica, non necessariamente la data di pubblicazione o aggiornamento della fonte.</p>
+    <h2>Fonti e date per ogni voce</h2>
+    <p class="desc">I link qui sotto sono stati controllati per accessibilità il <b>7 dicembre 2026</b>. È la data del controllo del collegamento, non necessariamente la data di pubblicazione o aggiornamento della fonte.</p>
+    <p>Per ogni voce del database, le tabelle indicano una fonte utile a verificare il prodotto o le specifiche pubblicate. I cataloghi delle famiglie di processori e schede video sono fonti secondarie, non garanzie del produttore. La data indica quando è stata verificata l'accessibilità dell'URL: non significa che ogni campo del database o ogni variante esatta sia stata verificata in modo indipendente.</p>
     <div class="tablewrap">
       <table class="cmp">
         <thead><tr><th>Voce fonte</th><th>Cosa documenta (e cosa no)</th><th>Verificata</th></tr></thead>
@@ -103,7 +104,9 @@
         </tbody>
       </table>
     </div>
-    <p><b>Limite residuo per le singole righe:</b> i record statici di CPU, GPU, modelli e distribuzioni non contengono ancora ciascuno il proprio URL preciso e la propria data di verifica. Questo registro documenta le fonti controllate sopra; non dichiara che tutte le 156 voci del dataset siano state ricontrollate individualmente. Prima di fare affidamento su una specifica, verifica il prodotto o la revisione esatti con il produttore o il progetto.</p>
+    <h3>Registro delle voci del database</h3>
+    <p>Punteggi CPU/GPU, fattori di velocità, dimensioni dei file dei modelli, budget RAM e punteggi di compatibilità delle distribuzioni sono stime interne. Le fonti qui sotto non convalidano questi calcoli. I profili generici e l'hardware inserito manualmente sono indicati come tali, senza attribuire loro una citazione precisa fuorviante. Il link alla model card di Ministral risultava ad accesso limitato; anche alcuni repository Llama e Gemma richiedono l'approvazione per l'accesso.</p>
+    <div id="database-sources"></div>
   </section>
 
   <section class="card">
@@ -117,5 +120,8 @@
 <footer>
   <div class="fbottom">© <span class="annoCorrente">2026</span> Guida PC Vecchi · <a href="../chi-siamo/">Chi siamo</a> · <a href="../privacy-policy/">Privacy</a> · <a href="mailto:info@oldpcguide.com">Contatti: info@oldpcguide.com</a> · <a href="../../methodology/" hreflang="en" lang="en">🇬🇧 English</a></div>
 </footer>
+<script src="../db.js?v=12"></script>
+<script src="../../database-sources.js?v=1"></script>
+<script>window.renderDatabaseSources("database-sources");</script>
 </body>
 </html>

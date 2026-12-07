@@ -86,8 +86,9 @@
   </section>
 
   <section class="card">
-    <h2>Compatibility checks and source dates</h2>
-    <p class="desc">Each source entry below was opened and checked on <b>December 7, 2026</b>. This is the date of our check, not necessarily the source's publication or update date.</p>
+    <h2>Per-record sources and check dates</h2>
+    <p class="desc">The linked URLs were checked for access on <b>December 7, 2026</b>. This is the date of our URL check, not necessarily the source's publication or update date.</p>
+    <p>For each database entry, the tables identify a source that supports its product identity or published specifications. Processor and graphics-card family catalogues are secondary references, not manufacturer guarantees. The recorded date is when the URL was checked for access; it does not mean every database field or exact board/SKU was independently verified.</p>
     <div class="tablewrap">
       <table class="cmp">
         <thead><tr><th>Source entry</th><th>What it supports (and does not)</th><th>Checked</th></tr></thead>
@@ -103,7 +104,9 @@
         </tbody>
       </table>
     </div>
-    <p><b>Remaining row-level gap:</b> the static CPU, GPU, model and distribution records do not yet each store their own exact source URL and verification date. This register documents the checked references above; it does not claim that all 156 data entries were independently revalidated. For those entries, verify the exact product or model revision with its manufacturer or project before relying on a specification.</p>
+    <h3>Database entry register</h3>
+    <p>CPU/GPU scores, speed factors, model-file sizes, RAM budgets and distribution compatibility scores are internal estimates. The sources below do not validate those calculations. Generic profiles and manually entered hardware are marked as such rather than being given a misleading exact citation. The Ministral model-card link returned restricted access; some Llama and Gemma repositories also require access approval.</p>
+    <div id="database-sources"></div>
   </section>
 
   <section class="card">
@@ -117,5 +120,8 @@
 <footer>
   <div class="fbottom">© <span class="annoCorrente">2026</span> Old PC Guide · <a href="../about/">About</a> · <a href="../privacy-policy/">Privacy Policy</a> · <a href="mailto:info@oldpcguide.com">Contact: info@oldpcguide.com</a> · <a href="../it/metodo-stime/" hreflang="it" lang="it">🇮🇹 Italiano</a></div>
 </footer>
+<script src="../db.js?v=12"></script>
+<script src="../database-sources.js?v=1"></script>
+<script>window.renderDatabaseSources("database-sources");</script>
 </body>
 </html>
