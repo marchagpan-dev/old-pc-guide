@@ -2,10 +2,10 @@
 <html lang="it">
 <head>
 <meta charset="UTF-8">
-  <script src="/language.js?v=2"></script>
+  <script src="/language.js?v=3"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>LM Studio su PC vecchi: cosa funziona davvero e come si configura</title>
-<meta name="description" content="Requisiti aggiornati di LM Studio su PC x64 e Apple Silicon, memoria, VRAM e configuratore per valutare la compatibilità del tuo hardware.">
+<meta name="description" content="Controlla i requisiti aggiornati di LM Studio per Windows, Linux e Apple Silicon: AVX2, RAM, VRAM e consigli pratici per i PC datati.">
 <meta name="theme-color" content="#0d0d12">
 <link rel="canonical" href="https://oldpcguide.com/it/lm-studio-pc-vecchio/">
 <link rel="alternate" hreflang="it" href="https://oldpcguide.com/it/lm-studio-pc-vecchio/">
@@ -19,11 +19,11 @@
   "headline": "LM Studio su PC vecchi: cosa funziona davvero e come si configura",
   "inLanguage": "it",
   "datePublished": "2026-01-15",
-  "dateModified": "2026-10-08",
+  "dateModified": "2026-12-07",
   "author": { "@type": "Organization", "name": "Guida PC Vecchi" },
   "publisher": { "@type": "Organization", "name": "Guida PC Vecchi" },
   "mainEntityOfPage": { "@type": "WebPage", "@id": "https://oldpcguide.com/it/lm-studio-pc-vecchio/" },
-  "description": "Requisiti di LM Studio, istruzioni AVX2 su x64, memoria e configurazione per CPU e GPU."
+  "description": "Requisiti di sistema attuali di LM Studio per Windows, Linux e Apple Silicon, inclusi CPU, RAM, VRAM e configurazione."
 }
 </script>
 <script type="application/ld+json">
@@ -34,32 +34,32 @@
     {
       "@type": "Question",
       "name": "LM Studio funziona su un PC del 2010?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Per Windows x64, i requisiti ufficiali indicano AVX2; su Linux x64 il pacchetto include AVX2 per impostazione predefinita. Controlla la build e i requisiti della piattaforma. Apple Silicon usa il percorso nativo ARM." }
+      "acceptedAnswer": { "@type": "Answer", "text": "Dipende dalla CPU e dal sistema operativo esatti. LM Studio indica attualmente AVX2 per Windows x64 e il pacchetto Linux x64 include AVX2 per impostazione predefinita. I requisiti ufficiali indicano anche Windows ARM e Linux ARM64. Controlla i requisiti ufficiali aggiornati prima di installare." }
     },
     {
       "@type": "Question",
-      "name": "Perché LM Studio non parte e dice che mancano istruzioni?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Controlla modello e flags della CPU, piattaforma, versione dell'app e runtime. Per Windows x64 LM Studio indica AVX2 nei requisiti; su Linux x64 il pacchetto include AVX2 per impostazione predefinita. Reinstallare non aggiunge istruzioni alla CPU." }
+      "name": "Perché dice che mancano istruzioni?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Controlla modello e flags della CPU, piattaforma, versione dell'app e runtime. Per Windows x64 LM Studio indica AVX2 nei requisiti; il pacchetto Linux x64 include AVX2 per impostazione predefinita, quindi non presumere che una CPU datata sia compatibile. Reinstallare non aggiunge istruzioni alla CPU." }
     },
     {
       "@type": "Question",
-      "name": "Quanto devono essere grandi i modelli per un PC con 8 GB di RAM?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Con 8 GB totali è prudente provare modelli più piccoli e contesti ridotti: anche il sistema operativo, il runtime e la cache del contesto usano memoria. Alcuni 7-8B quantizzati possono essere al limite, mentre un 14B spesso richiede più memoria libera. Controlla la dimensione del file e lascia margine." }
+      "name": "Posso usare LM Studio con 8 GB di RAM?",
+      "acceptedAnswer": { "@type": "Answer", "text": "LM Studio consiglia almeno 16 GB di RAM per Windows. La documentazione dice che sui Mac Apple Silicon con 8 GB si possono comunque provare modelli piccoli e contesti contenuti. Su un PC datato con 8 GB totali, inizia con un modello quantizzato piccolo e un contesto limitato; anche sistema operativo e runtime usano memoria, quindi il caricamento non è garantito." }
     },
     {
       "@type": "Question",
-      "name": "Conviene usare la GPU integrata del processore con LM Studio?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Dipende dalla GPU integrata, dal supporto del runtime e dal backend. Una GPU dedicata può accelerare l'inferenza se supportata e se abbastanza layer vengono caricati nella VRAM; il guadagno non è fisso e dipende dal modello, dalla scheda e dalla configurazione." }
+      "name": "Conviene usare la grafica integrata?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Dipende dal modello di grafica integrata, dai driver e dal backend supportato. In genere usa la RAM condivisa con il sistema; una GPU dedicata può offrire più banda e VRAM ma il risultato non è garantito dal solo dato di memoria." }
     },
     {
       "@type": "Question",
-      "name": "Come faccio a sapere se il mio processore ha le istruzioni AVX?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Su Windows puoi usare CPU-Z e leggere la riga Instruction Set; su Linux controlla le flags in /proc/cpuinfo. Il modello esatto della CPU è un indizio utile, ma verifica anche che l'istruzione sia esposta dal sistema e dal firmware." }
+      "name": "Come verifico se il mio processore ha AVX?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Su Windows usa CPU-Z e guarda la riga Instruction Set. Su Linux controlla le flags in /proc/cpuinfo. Per Windows x64 AVX2 è indicato nei requisiti; su Linux x64 confronta le istruzioni esposte con quelle richieste dalla build corrente." }
     },
     {
       "@type": "Question",
-      "name": "Che differenza c'è tra LM Studio e Ollama con lo stesso PC?",
-      "acceptedAnswer": { "@type": "Answer", "text": "LM Studio offre un'interfaccia grafica per gestire modelli e chat; Ollama è orientato a terminale, servizio locale e API. Prestazioni e compatibilità dipendono da versione, modello, backend e hardware: non è garantito che siano equivalenti. Verifica la documentazione per il tuo uso." }
+      "name": "È meglio LM Studio oppure Ollama?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Interfaccia e funzioni sono diverse; prestazioni e compatibilità dipendono da versione, modello, backend e hardware. LM Studio offre un'interfaccia grafica; Ollama espone un'API HTTP. Il confronto completo è nella pagina Ollama vs LM Studio." }
     }
   ]
 }
@@ -86,7 +86,7 @@
   <h1>LM Studio su un PC vecchio: <em>cosa funziona davvero</em></h1>
   <p>LM Studio offre un’interfaccia per scaricare e usare modelli in locale. La compatibilità dipende da CPU, sistema operativo, memoria, GPU e runtime. Questa pagina riassume i requisiti da verificare e fornisce una stima orientativa per la macchina selezionata.</p>
   <div class="meta">
-    <span>Requisiti ufficiali da controllare</span>
+    <span>Requisiti verificati: 7 dicembre 2026</span>
     <span>Stima locale nel browser</span>
     <span>Tutto calcolato sul tuo PC</span>
   </div>
@@ -97,7 +97,7 @@
     <b>In questa pagina</b>
     <ol>
       <li><a href="#verdetto">Il verdetto in 30 secondi</a></li>
-      <li><a href="#avx">Il requisito CPU AVX2 su x64</a></li>
+      <li><a href="#avx">Requisiti attuali per piattaforma</a></li>
       <li><a href="#configura">Configuratore: le impostazioni per il tuo PC</a></li>
       <li><a href="#installa">Installazione passo passo</a></li>
       <li><a href="#gpu">GPU: NVIDIA, AMD, integrate</a></li>
@@ -138,32 +138,30 @@
   </section>
 
   <section class="card" id="avx">
-    <h2>Requisito CPU: AVX2 su x64</h2>
-    <p class="desc">La CPU è uno dei requisiti da controllare insieme a sistema operativo, memoria e backend grafico.</p>
-
-    <p>Per <b>Windows x64</b>, i requisiti ufficiali di LM Studio indicano AVX2. Su <b>Linux x64</b> il pacchetto include AVX2 per impostazione predefinita. Una CPU con solo AVX non soddisfa il requisito Windows; per Linux verifica pacchetto, runtime e istruzioni disponibili. Apple Silicon usa il percorso nativo ARM e richiede macOS 14 o successivo. <a href="https://lmstudio.ai/docs/app/system-requirements" target="_blank" rel="noopener">Controlla i requisiti ufficiali aggiornati</a> prima dell'installazione.</p>
+    <h2>Requisiti di sistema attuali per piattaforma</h2>
+    <p class="desc">I requisiti ufficiali sono stati verificati il 7 dicembre 2026. Cambiano in base al sistema operativo e all'architettura; i consigli su RAM e VRAM non garantiscono che uno specifico modello possa essere caricato.</p>
+    <p>I <a href="https://lmstudio.ai/docs/app/system-requirements" target="_blank" rel="noopener">requisiti di sistema di LM Studio</a> indicano attualmente Windows x64 e ARM, Linux x64 e ARM64 e Mac Apple Silicon. Ecco cosa controllare su un computer datato:</p>
 
     <div class="tablewrap">
       <table class="cmp">
         <thead>
-          <tr><th>Famiglia CPU</th><th>Indicazione</th><th>AVX2</th><th>Esito con la versione x64 corrente</th></tr>
+          <tr><th>Piattaforma</th><th>CPU / architettura</th><th>Indicazioni su memoria e grafica</th><th>Verifiche importanti</th></tr>
         </thead>
         <tbody>
-          <tr><td>Windows x64 senza AVX2</td><td>modelli diversi</td><td><span class="b no">no</span></td><td class="c-no">Non soddisfa il requisito CPU indicato</td></tr>
-          <tr><td>Linux x64 senza AVX2</td><td>verifica build</td><td><span class="b mid">da verificare</span></td><td>Il pacchetto include AVX2 per impostazione predefinita; controlla se la build scelta è compatibile</td></tr>
-          <tr><td>CPU x64 con AVX2</td><td>verifica il modello</td><td><span class="b ok">sì</span></td><td class="c-vinc">Compatibile con il requisito CPU; verifica anche gli altri requisiti</td></tr>
-          <tr><td>Apple Silicon</td><td>serie M</td><td><span class="b ok">ARM</span></td><td class="c-vinc">Usa il percorso nativo per Apple Silicon</td></tr>
+          <tr><td>Windows x64</td><td>AVX2 richiesto</td><td>Consigliati 16 GB di RAM e 4 GB di VRAM dedicata</td><td>Una CPU con AVX ma senza AVX2 non soddisfa il requisito x64 indicato.</td></tr>
+          <tr><td>Windows ARM</td><td>ARM; è indicato Snapdragon X Elite</td><td>Consigli Windows: 16 GB di RAM e 4 GB di VRAM dedicata</td><td>Verifica dispositivo e installer esatti; non applicare i requisiti x64 ad ARM.</td></tr>
+          <tr><td>Linux x64</td><td>x64; il pacchetto include AVX2 per impostazione predefinita</td><td>Nessun valore di RAM o VRAM indicato nei requisiti collegati</td><td>AppImage; Ubuntu 20.04 o successivo. La documentazione dice che le versioni successive a Ubuntu 22 non sono state testate a fondo.</td></tr>
+          <tr><td>Linux ARM64</td><td>aarch64</td><td>Nessun valore di RAM o VRAM indicato nei requisiti collegati</td><td>Verifica la disponibilità del pacchetto ARM64 e i requisiti della distribuzione prima di installare.</td></tr>
+          <tr><td>macOS</td><td>Apple Silicon; macOS 14 o successivo</td><td>Consigliati almeno 16 GB; i Mac con 8 GB possono usare modelli piccoli e contesti contenuti</td><td>Secondo la documentazione collegata, i Mac Intel non sono attualmente supportati.</td></tr>
         </tbody>
       </table>
     </div>
 
     <div class="callout attenzione">
-      <h3>Se il tuo processore x64 non ha AVX2</h3>
-      <p>Se la CPU non soddisfa il requisito, considera queste alternative:<br>
-      1. <b>Verifica se il runtime offre un backend compatibile</b>: la disponibilità dipende dalla versione e dalla piattaforma.<br>
-      2. <b>Usa un modello remoto</b>: il PC può fare da client a un servizio o a un altro computer.<br>
-      3. <b>Prova prima un modello molto piccolo</b> solo se hai trovato una build mantenuta con requisiti compatibili. Le prestazioni variano e non sono garantite.</p>
+      <h3>Se la tua vecchia CPU x64 non ha AVX2</h3>
+      <p>I requisiti attuali per Windows x64 indicano AVX2 e il pacchetto Linux x64 include AVX2 per impostazione predefinita. Non presumere che un runtime diverso o una vecchia versione dell'app funzioni: verifica i requisiti CPU esatti e che la build sia ancora mantenuta. In alternativa usa un modello remoto o un computer supportato. Un modello più piccolo non compensa le istruzioni CPU mancanti.</p>
     </div>
+    <p class="sm">I valori di RAM e VRAM per Windows sono raccomandazioni di LM Studio, non requisiti minimi universali per ogni attività. Una configurazione compatibile solo CPU può funzionare senza GPU dedicata, ma caricamento e velocità dipendono da modello, quantizzazione, contesto, runtime e memoria disponibile.</p>
   </section>
 
   <section class="card" id="configura">
@@ -230,8 +228,8 @@
         <div class="sm">Chiudi le applicazioni non necessarie e controlla quanta memoria è libera. Il consumo del sistema cambia in base a versione, driver e programmi in esecuzione.</div></li>
       <li><b>Apri la ricerca e filtra per RAM</b>
         <div class="sm">Nel campo di ricerca di LM Studio ogni modello mostra la dimensione del file e la RAM richiesta. Regola la barra laterale sui GB effettivamente liberi, non sul totale installato.</div></li>
-      <li><b>Scarica un modello solo, in Q4_K_M</b>
-        <div class="sm">Scegli una quantizzazione in base a memoria e qualità. Q4_K_M è un formato comune, ma l’impatto varia per modello e compito. Con poca RAM prova prima una variante piccola e verifica il contesto richiesto.</div></li>
+      <li><b>Scegli una quantizzazione adatta al tuo hardware</b>
+        <div class="sm">La guida LM Studio suggerisce 4 bit o più se la macchina riesce a gestirli. La quantizzazione scambia dimensione e uso della memoria con una certa perdita di qualità; il risultato varia per modello e compito. Controlla la dimensione del file e lascia spazio a sistema operativo, runtime e contesto. <a href="https://lmstudio.ai/docs/app/basics/download-model" target="_blank" rel="noopener">Leggi i consigli LM Studio per scaricare i modelli</a>.</div></li>
       <li><b>Configura prima di scrivere</b>
         <div class="sm">Nel riquadro del modello, inizia con un contesto contenuto. Se la GPU e il backend sono supportati, prova un offload parziale lasciando spazio per cache e buffer. Mantieni il valore thread predefinito, poi confronta i risultati.</div></li>
       <li><b>Prova una richiesta reale</b>
@@ -299,11 +297,11 @@
   <section class="card" id="faq">
     <h2>Domande frequenti</h2>
     <details><summary>LM Studio funziona su un PC del 2010?</summary>
-      <p>Per Windows x64, LM Studio indica AVX2 nei requisiti. Il pacchetto Linux x64 include AVX2 per impostazione predefinita: verifica la build e le istruzioni della CPU. Apple Silicon usa una versione nativa ARM. <a href="https://lmstudio.ai/docs/app/system-requirements" target="_blank" rel="noopener">Consulta i requisiti ufficiali</a> prima di installare.</p></details>
+      <p>Dipende dalla CPU e dal sistema operativo esatti. LM Studio indica attualmente AVX2 per Windows x64 e il pacchetto Linux x64 include AVX2 per impostazione predefinita. I requisiti ufficiali indicano anche Windows ARM e Linux ARM64. <a href="https://lmstudio.ai/docs/app/system-requirements" target="_blank" rel="noopener">Controlla i requisiti ufficiali aggiornati</a> prima di installare.</p></details>
     <details><summary>Perché dice che mancano istruzioni?</summary>
-      <p>Controlla requisiti della CPU, messaggio di errore, sistema operativo, runtime e versione dell'app. Su Windows x64 AVX2 è indicato tra i requisiti; su Linux x64 controlla le istruzioni richieste dalla build corrente. Una build alternativa va verificata.</p></details>
-    <details><summary>Quanto devono essere grandi i modelli per 8 GB di RAM?</summary>
-      <p>Con 8 GB totali è prudente provare modelli più piccoli e contesti ridotti. Un 7-8B quantizzato può essere al limite dopo aver considerato sistema e cache; un 14B spesso richiede più memoria libera. Controlla il modello e la memoria effettivamente disponibile.</p></details>
+      <p>Controlla modello e flags della CPU, piattaforma, versione dell'app e runtime. Per Windows x64 LM Studio indica AVX2 nei requisiti; il pacchetto Linux x64 include AVX2 per impostazione predefinita, quindi non presumere che una CPU datata sia compatibile. Reinstallare non aggiunge istruzioni alla CPU.</p></details>
+    <details><summary>Posso usare LM Studio con 8 GB di RAM?</summary>
+      <p>LM Studio consiglia almeno 16 GB di RAM per Windows. La documentazione dice che sui Mac Apple Silicon con 8 GB si possono comunque provare modelli piccoli e contesti contenuti. Su un PC datato con 8 GB totali, inizia con un modello quantizzato piccolo e un contesto limitato; anche sistema operativo e runtime usano memoria, quindi il caricamento non è garantito.</p></details>
     <details><summary>Conviene usare la grafica integrata?</summary>
       <p>Dipende dal modello di grafica integrata, dai driver e dal backend supportato. In genere usa la RAM condivisa con il sistema; una GPU dedicata può offrire più banda e VRAM ma il risultato non è garantito dal solo dato di memoria.</p></details>
     <details><summary>Come verifico se il mio processore ha AVX?</summary>
@@ -323,7 +321,7 @@
 <section class="seo">
   <h2>Come valutare LM Studio su un PC datato</h2>
   <p>La <b>quantizzazione</b> riduce la memoria occupata dai pesi, con una perdita di qualità che dipende da modello, formato e compito. Anche quando il file entra in memoria servono risorse per runtime, contesto e sistema operativo. Le dimensioni indicate nei cataloghi non sono da sole una garanzia di caricamento.</p>
-  <p>Per Windows x64 verifica AVX2 e gli altri requisiti pubblicati da LM Studio. Su Linux x64 controlla le istruzioni richieste dalla build. La velocità varia in base a processore, GPU, RAM, backend, raffreddamento, quantizzazione e contesto; le stime del configuratore sono indicative, non benchmark garantiti.</p>
+  <p>Controlla i requisiti aggiornati di LM Studio: cambiano per Windows x64/ARM, Linux x64/ARM64 e Apple Silicon. La velocità varia in base a processore, GPU, RAM, backend, raffreddamento, quantizzazione e contesto; le stime del configuratore sono indicative, non benchmark garantiti. Requisiti verificati il 7 dicembre 2026.</p>
   <p>Un SSD può ridurre i tempi di avvio del sistema e di lettura dei modelli rispetto a un HDD, ma il tempo esatto dipende da dimensione del file, interfaccia e stato del computer. Prima di acquistare un disco verifica formato, collegamento e supporto di avvio della scheda madre.</p>
 </section>
 
@@ -359,7 +357,7 @@
       <p>I punteggi sono stime indicative basate su parametri hardware. Le prestazioni reali variano in base a dissipazione, BIOS, sistema e quantizzazione. I valori inseriti nei calcolatori restano nel browser.</p>
     </div>
   </div>
-  <div class="fbottom">© <span class="annoCorrente">2026</span> Guida PC Vecchi · Le marche citate appartengono ai rispettivi proprietari. · <a href="../../lm-studio-old-pc/?lang=en" hreflang="en" lang="en">🇬🇧 English</a> · <a href="../chi-siamo/">Chi siamo</a> · <a href="../metodo-stime/">Metodo delle stime</a> · <a href="../privacy-policy/">Privacy</a> · <a href="mailto:info@oldpcguide.com">Contatti: info@oldpcguide.com</a></div>
+  <div class="fbottom">© <span class="annoCorrente">2026</span> Guida PC Vecchi · Le marche citate appartengono ai rispettivi proprietari. · <a href="../../lm-studio-old-pc/" hreflang="en" lang="en">🇬🇧 English</a> · <a href="../chi-siamo/">Chi siamo</a> · <a href="../metodo-stime/">Metodo delle stime</a> · <a href="../privacy-policy/">Privacy</a> · <a href="mailto:info@oldpcguide.com">Contatti: info@oldpcguide.com</a></div>
 </footer>
 
 <script src="../db.js?v=12"></script>

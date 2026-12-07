@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
   <meta charset="UTF-8">
-  <script src="../../language.js?v=2"></script>
+  <script src="../../language.js?v=3"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Come funzionano le stime di Guida PC Vecchi</title>
   <meta name="description" content="Metodo, copertura dei dati, fonti e limiti delle stime hardware, memoria e velocità AI del calcolatore Guida PC Vecchi.">
@@ -20,7 +20,7 @@
     "headline": "Come funzionano le stime di Guida PC Vecchi",
     "inLanguage": "it",
     "datePublished": "2026-10-15",
-    "dateModified": "2026-10-15",
+    "dateModified": "2026-12-07",
     "author": { "@type": "Organization", "name": "Guida PC Vecchi" },
     "publisher": { "@type": "Organization", "name": "Guida PC Vecchi" },
     "mainEntityOfPage": { "@type": "WebPage", "@id": "https://oldpcguide.com/it/metodo-stime/" },
@@ -73,16 +73,37 @@
   </section>
 
   <section class="card">
+    <h2>Esempio di calcolo: Core i5-4460 con 16 GB</h2>
+    <p class="desc">Riproduce le regole del calcolatore con Windows, grafica integrata e la voce Qwen3 8B. È un esempio, non un benchmark hardware.</p>
+    <ol>
+      <li>Il profilo da 16 GB ha un punteggio RAM interno di 68; il Core i5-4460 ha un indice CPU interno di 42.</li>
+      <li>L'indice combinato è <code>round(0,45 × 68 + 0,55 × 42) = 54/100</code>.</li>
+      <li>La riserva semplificata per Windows è 2,4 GB: <code>16 − 2,4 = 13,6 GB</code> è il budget stimato dal calcolatore per app e modelli.</li>
+      <li>L'esempio Qwen3 8B usa una stima file Q4_K_M di 5,0 GB, un budget RAM di 7,0 GB con il contesto di riferimento e una soglia CPU interna di 24. Questo profilo supera tali euristiche di memoria e CPU.</li>
+      <li>La velocità CPU stimata è circa 7,3 tok/s; la pagina mostra l'intervallo predefinito ±25%, arrotondato a circa <b>5–9 tok/s</b>. Velocità reale e caricamento dipendono da file, runtime, memoria libera e carico di lavoro.</li>
+    </ol>
+    <p>I valori di input provengono da <code>db.js</code>; riserva RAM, indice ponderato, controlli modello e formula di velocità sono in <code>app.js</code> e <code>db.js</code>. Descrivono solo il calcolo di questo sito.</p>
+  </section>
+
+  <section class="card">
     <h2>Verifiche di compatibilità e date delle fonti</h2>
-    <p class="desc">I requisiti esterni cambiano indipendentemente dal sito. Queste fonti ufficiali sono state controllate il <b>15 ottobre 2026</b>; ricontrollale prima di installare o acquistare hardware.</p>
-    <ul>
-      <li><a href="https://learn.microsoft.com/windows-hardware/design/minimum/supported/windows-11-supported-intel-processors" target="_blank" rel="noopener">Processori Intel supportati per Windows 11 secondo Microsoft</a> — usata per i nomi CPU che il calcolatore confronta esplicitamente. La corrispondenza non controlla TPM 2.0, Secure Boot, UEFI, spazio disco o grafica. Microsoft avverte che gli elenchi possono non includere i prodotti più recenti tra un aggiornamento e l'altro.</li>
-      <li><a href="https://learn.microsoft.com/windows-hardware/design/minimum/supported/windows-11-supported-amd-processors" target="_blank" rel="noopener">Processori AMD supportati per Windows 11 secondo Microsoft</a> — verifica il modello esatto nell'elenco aggiornato; il calcolatore non deduce il supporto da generazione o anno.</li>
-      <li><a href="https://lmstudio.ai/docs/app/system-requirements" target="_blank" rel="noopener">Requisiti di sistema di LM Studio</a> — i requisiti cambiano in base a piattaforma e build. La documentazione attuale indica, per esempio, AVX2 per Windows x64 e descrive il supporto AVX2 incluso nel pacchetto Linux x64.</li>
-      <li><a href="https://docs.ollama.com/faq" target="_blank" rel="noopener">FAQ di Ollama</a> e <a href="https://docs.ollama.com/gpu" target="_blank" rel="noopener">documentazione GPU</a> — consulta le impostazioni correnti del contesto e la compatibilità GPU/backend.</li>
-      <li><a href="https://ollama.com/library" target="_blank" rel="noopener">Libreria modelli Ollama</a> e <a href="https://huggingface.co/models" target="_blank" rel="noopener">pagine modello su Hugging Face</a> — controlla repository e file esatti, quantizzazione, licenza e revisione. Il catalogo non fissa né verifica un file scaricabile specifico per ogni esempio.</li>
-    </ul>
-    <p><b>Limite del dataset:</b> il database statico attuale non registra per ogni singolo processore, GPU, dimensione modello o release Linux l'URL della fonte e la data della verifica. La data sopra indica il controllo effettuato oggi sulle fonti collegate, non che ogni riga del dataset sia stata verificata individualmente in quel giorno. Per una specifica precisa, verifica il dato con il produttore o il progetto.</p>
+    <p class="desc">Ogni fonte elencata qui sotto è stata aperta e controllata il <b>7 dicembre 2026</b>. È la data della nostra verifica, non necessariamente la data di pubblicazione o aggiornamento della fonte.</p>
+    <div class="tablewrap">
+      <table class="cmp">
+        <thead><tr><th>Voce fonte</th><th>Cosa documenta (e cosa no)</th><th>Verificata</th></tr></thead>
+        <tbody>
+          <tr><td><a href="https://learn.microsoft.com/windows-hardware/design/minimum/supported/windows-11-supported-intel-processors" target="_blank" rel="noopener">Microsoft: processori Intel supportati per Windows 11</a></td><td>Solo la presenza negli elenchi CPU di Windows 11; non TPM, Secure Boot, firmware, storage o grafica.</td><td>7 dic 2026</td></tr>
+          <tr><td><a href="https://learn.microsoft.com/windows-hardware/design/minimum/supported/windows-11-supported-amd-processors" target="_blank" rel="noopener">Microsoft: processori AMD supportati per Windows 11</a></td><td>Solo la presenza negli elenchi CPU di Windows 11; non dedurre il supporto dalla famiglia o dall'anno.</td><td>7 dic 2026</td></tr>
+          <tr><td><a href="https://lmstudio.ai/docs/app/system-requirements" target="_blank" rel="noopener">Requisiti di sistema LM Studio</a></td><td>Requisiti attuali per piattaforma e CPU; non garantisce prestazioni su uno specifico PC.</td><td>7 dic 2026</td></tr>
+          <tr><td><a href="https://docs.ollama.com/faq" target="_blank" rel="noopener">FAQ Ollama</a></td><td>Installazione e comportamento runtime attuali; le impostazioni possono cambiare fra versioni.</td><td>7 dic 2026</td></tr>
+          <tr><td><a href="https://docs.ollama.com/gpu" target="_blank" rel="noopener">Supporto hardware Ollama</a></td><td>Supporto GPU/backend nelle build documentate; verificare anche driver e sistema operativo.</td><td>7 dic 2026</td></tr>
+          <tr><td><a href="https://ollama.com/library" target="_blank" rel="noopener">Libreria modelli Ollama</a></td><td>Voci e tag disponibili; non tutti gli esempi del calcolatore sono fissati a un tag.</td><td>7 dic 2026</td></tr>
+          <tr><td><a href="https://huggingface.co/models" target="_blank" rel="noopener">Indice modelli Hugging Face</a></td><td>Individuare model card, file, quantizzazione, licenza e revisione esatti; verificare il repository.</td><td>7 dic 2026</td></tr>
+          <tr><td><a href="https://www.debian.org/releases/stable/amd64/ch03s04.en.html" target="_blank" rel="noopener">Installazione Debian stable: requisiti hardware minimi</a></td><td>Indicazioni per Debian; non è una fonte di requisiti per le altre distribuzioni.</td><td>7 dic 2026</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><b>Limite residuo per le singole righe:</b> i record statici di CPU, GPU, modelli e distribuzioni non contengono ancora ciascuno il proprio URL preciso e la propria data di verifica. Questo registro documenta le fonti controllate sopra; non dichiara che tutte le 156 voci del dataset siano state ricontrollate individualmente. Prima di fare affidamento su una specifica, verifica il prodotto o la revisione esatti con il produttore o il progetto.</p>
   </section>
 
   <section class="card">
@@ -90,11 +111,11 @@
     <p class="desc">Questa pagina non pubblica risultati di benchmark hardware ripetibili.</p>
     <p>Gli intervalli di velocità del calcolatore sono risultati di formule, non misure ottenute eseguendo un modello nominato su un PC specifico. Un risultato sarà descritto come test reale solo se la prova è stata eseguita e saranno riportati hardware, sistema operativo, runtime e versione, file e quantizzazione del modello, impostazioni del contesto e metodo di misurazione.</p>
     <p>Per segnalare una correzione o condividere un test riproducibile, scrivi a <a href="mailto:info@oldpcguide.com">info@oldpcguide.com</a>. Includi hardware e versioni software precise e passaggi sufficienti per ripetere la prova.</p>
-    <p>Pagina del metodo aggiornata: 15 ottobre 2026.</p>
+    <p>Pagina del metodo aggiornata: 7 dicembre 2026.</p>
   </section>
 </main>
 <footer>
-  <div class="fbottom">© <span class="annoCorrente">2026</span> Guida PC Vecchi · <a href="../chi-siamo/">Chi siamo</a> · <a href="../privacy-policy/">Privacy</a> · <a href="mailto:info@oldpcguide.com">Contatti: info@oldpcguide.com</a> · <a href="../../methodology/?lang=en" hreflang="en" lang="en">🇬🇧 English</a></div>
+  <div class="fbottom">© <span class="annoCorrente">2026</span> Guida PC Vecchi · <a href="../chi-siamo/">Chi siamo</a> · <a href="../privacy-policy/">Privacy</a> · <a href="mailto:info@oldpcguide.com">Contatti: info@oldpcguide.com</a> · <a href="../../methodology/" hreflang="en" lang="en">🇬🇧 English</a></div>
 </footer>
 </body>
 </html>

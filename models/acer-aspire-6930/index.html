@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<script src="/language.js?v=2"></script>
+<script src="/language.js?v=3"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Acer Aspire 6930 Upgrades &amp; Linux Guide | Old PC Guide</title>
-<meta name="description" content="Acer Aspire 6930 guide to configuration-dependent specifications, RAM capacity checks, compatible storage, upgrades, Linux recommendations and FAQs.">
+<title>Acer Aspire 6930 Specs, RAM &amp; SSD Upgrades | Old PC Guide</title>
+<meta name="description" content="Looking for Acer Aspire 6930 specs? Check 6930/6930G variants, RAM and SATA storage compatibility, upgrades, Linux options and how to identify the exact revision.">
 <meta name="theme-color" content="#0d0d12">
 <link rel="canonical" href="https://oldpcguide.com/models/acer-aspire-6930/">
 <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
@@ -18,14 +18,16 @@
       "@type": "Article",
       "headline": "Acer Aspire 6930: specifications, upgrades and Linux",
       "inLanguage": "en",
+      "dateModified": "2026-12-07",
       "author": { "@type": "Organization", "name": "Old PC Guide" },
       "publisher": { "@type": "Organization", "name": "Old PC Guide" },
       "mainEntityOfPage": { "@type": "WebPage", "@id": "https://oldpcguide.com/models/acer-aspire-6930/" },
-      "description": "Configuration-dependent hardware, memory, storage, upgrade and Linux guidance for the Acer Aspire 6930."
+      "description": "Configuration-aware Acer Aspire 6930 specifications, RAM and SATA storage checks, upgrades and Linux guidance."
     },
     {
       "@type": "FAQPage",
       "mainEntity": [
+        { "@type": "Question", "name": "Where can I find the exact specifications for my Acer Aspire 6930?",         "acceptedAnswer": { "@type": "Answer", "text": "Use the complete model/product code from the laptop label to find the matching manual or support entry. The 6930 family includes different configurations; CPU, graphics, memory support and parts must be checked against the exact revision. Do not publish the serial number or SNID." } },
         { "@type": "Question", "name": "What is the difference between the Aspire 6930 and 6930G?", "acceptedAnswer": { "@type": "Answer", "text": "The suffix identifies a different configuration family and can indicate different graphics or other components. Check the complete Acer product code and internal hardware before ordering parts; do not treat every 6930-series variant as identical." } },
         { "@type": "Question", "name": "What is the maximum RAM for the Aspire 6930?", "acceptedAnswer": { "@type": "Answer", "text": "The maximum RAM varies by configuration and exact model revision. Verify the chipset, BIOS, module type and density against the Acer documentation for the complete product code before purchasing memory." } },
         { "@type": "Question", "name": "Can the Aspire 6930 use a 2.5-inch SATA SSD?", "acceptedAnswer": { "@type": "Answer", "text": "Many 6930-series configurations use an internal 2.5-inch SATA drive. Check the existing drive and caddy on the exact revision before replacing it; an older SATA link will limit the SSD's peak transfer speed." } },
@@ -53,12 +55,12 @@
 <div class="hero sub">
   <div class="kicker">Model guide</div>
   <h1>Acer Aspire 6930: <em>specifications, upgrades and Linux</em></h1>
-  <p>The Aspire 6930 family includes submodels with different internal hardware. Treat the full model code—especially any suffix—as essential when checking memory, graphics, storage and replacement parts.</p>
-  <div class="meta"><span>Intel mobile platform</span><span>Configuration varies by SKU</span><span>Check exact model revision</span></div>
+  <p>The Aspire 6930 family includes submodels with different internal hardware. Treat the full model/product code—especially any suffix—as essential when checking specifications, memory, graphics, storage and replacement parts.</p>
+  <div class="meta"><span>Configuration varies by SKU</span><span>Check the exact model revision</span><span>Guide checked: 7 December 2026</span></div>
 </div>
 <main>
   <nav class="toc"><b>On this page</b><ol>
-    <li><a href="#specifications">Technical specifications</a></li><li><a href="#memory">Maximum RAM</a></li><li><a href="#storage">Compatible storage</a></li><li><a href="#upgrades">Recommended upgrades</a></li><li><a href="#linux">Recommended Linux distributions</a></li><li><a href="#faq">Frequently asked questions</a></li>
+    <li><a href="#specifications">Technical specifications</a></li><li><a href="#identify">Identify the exact configuration</a></li><li><a href="#memory">Maximum RAM</a></li><li><a href="#storage">Compatible storage</a></li><li><a href="#upgrades">Recommended upgrades</a></li><li><a href="#linux">Recommended Linux distributions</a></li><li><a href="#faq">Frequently asked questions</a></li>
   </ol></nav>
   <section class="card" id="specifications">
     <h2>Technical specifications</h2>
@@ -72,6 +74,15 @@
       <div><b>Integrated or discrete graphics</b><span>6930 suffix/configuration matters</span></div>
     </div>
     <div class="callout info"><b>Check the suffix:</b> Aspire 6930 and 6930G configurations can differ in graphics and motherboard parts. Confirm the bottom-label product code and current hardware before purchasing components.</div>
+  </section>
+  <section class="card" id="identify">
+    <h2>How to identify the exact Aspire 6930 configuration</h2>
+    <p class="desc">“Aspire 6930” names a product family, not a single fixed specification. Identify the individual laptop before buying memory, storage or replacement parts.</p>
+    <ol class="steps">
+      <li><b>Read the model and product code</b><div class="sm">Check the label on the bottom of the laptop for the complete model name and product code, including any 6930G suffix. Use the details privately on the <a href="https://www.acer.com/us-en/support" target="_blank" rel="noopener">Acer support site</a> to look for documentation for that exact product. Do not post the serial number or SNID publicly.</div></li>
+      <li><b>Check what is installed now</b><div class="sm">On Windows, System Information and Device Manager can identify the CPU, graphics adapter and installed memory. On Linux, <code>lscpu</code> and <code>lspci</code> can help identify the CPU and devices. These tools show installed hardware; they do not establish the laptop's maximum supported RAM.</div></li>
+      <li><b>Match upgrade limits to the exact documentation</b><div class="sm">Confirm memory type, module density, BIOS support, drive connector and caddy against the manual for the complete product code. If the matching specification cannot be verified, treat the limit as unknown rather than relying on another 6930-series configuration.</div></li>
+    </ol>
   </section>
   <section class="card" id="memory">
     <h2>Maximum RAM supported</h2>
@@ -102,6 +113,7 @@
   </section>
   <section class="card" id="faq">
     <h2>Frequently asked questions</h2>
+    <details><summary>Where can I find the exact specifications for my Acer Aspire 6930?</summary><p>Use the complete model/product code from the laptop label to find the matching manual or support entry. The 6930 family includes different configurations; CPU, graphics, memory support and parts must be checked against the exact revision. Do not publish the serial number or SNID.</p></details>
     <details><summary>What is the difference between the Aspire 6930 and 6930G?</summary><p>The suffix identifies a different configuration family and can indicate different graphics or other components. Check the complete Acer product code and internal hardware before ordering parts; do not treat every 6930-series variant as identical.</p></details>
     <details><summary>What is the maximum RAM for the Aspire 6930?</summary><p>The maximum RAM varies by configuration and exact model revision. Verify the chipset, BIOS, module type and density against the Acer documentation for the complete product code before purchasing memory.</p></details>
     <details><summary>Can the Aspire 6930 use a 2.5-inch SATA SSD?</summary><p>Many 6930-series configurations use an internal 2.5-inch SATA drive. Check the existing drive and caddy on the exact revision before replacing it; an older SATA link will limit the SSD's peak transfer speed.</p></details>
@@ -109,6 +121,6 @@
     <details><summary>Can I upgrade the graphics in an Aspire 6930?</summary><p>Do not assume the graphics processor is replaceable: on many laptops it is integrated or mounted in a way that is not a practical user upgrade. Graphics hardware varies by 6930 variant; identify the exact board before considering any repair.</p></details>
   </section>
 </main>
-<footer><div class="fcols"><div><b>Old PC Guide</b><a href="../../">Home</a><a href="../">Models</a><a href="../../linux-old-pcs/">Linux for old PCs</a></div><div><b>Useful links</b><a href="https://linuxmint.com/" target="_blank" rel="noopener">Linux Mint</a><a href="https://www.debian.org/" target="_blank" rel="noopener">Debian</a><a href="https://antixlinux.com/" target="_blank" rel="noopener">antiX</a></div><div><b>Disclaimer</b><p>Specifications and compatibility vary by submodel. Check the complete model revision and manufacturer documentation before purchasing parts.</p></div></div><div class="fbottom">© <span id="annoSito">2026</span> Old PC Guide · <a href="../../it/?lang=it" hreflang="it" lang="it">🇮🇹 Italiano</a> · <a href="../../about/">About</a> · <a href="../../privacy-policy/">Privacy</a></div></footer>
+<footer><div class="fcols"><div><b>Old PC Guide</b><a href="../../">Home</a><a href="../">Models</a><a href="../../linux-old-pcs/">Linux for old PCs</a></div><div><b>Useful links</b><a href="https://linuxmint.com/" target="_blank" rel="noopener">Linux Mint</a><a href="https://www.debian.org/" target="_blank" rel="noopener">Debian</a><a href="https://antixlinux.com/" target="_blank" rel="noopener">antiX</a></div><div><b>Disclaimer</b><p>Specifications and compatibility vary by submodel. Check the complete model revision and manufacturer documentation before purchasing parts.</p></div></div><div class="fbottom">© <span id="annoSito">2026</span> Old PC Guide · <a href="../../it/" hreflang="it" lang="it">🇮🇹 Italiano</a> · <a href="../../about/">About</a> · <a href="../../privacy-policy/">Privacy</a></div></footer>
 </body>
 </html>

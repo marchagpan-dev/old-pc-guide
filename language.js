@@ -1,6 +1,4 @@
-/* Seleziona la versione in base alla lingua principale del browser.
-   Una lingua scelta manualmente è indicata da ?lang=it o ?lang=en e segue
-   i collegamenti interni; un URL senza parametro torna alla scelta automatica. */
+/* Keep language choice in this tab while linking to canonical locale paths. */
 (function () {
   "use strict";
 
@@ -14,68 +12,116 @@
     "/privacy-policy/": { en: "/privacy-policy/", it: "/it/privacy-policy/" },
     "/methodology/": { en: "/methodology/", it: "/it/metodo-stime/" }
   };
-
   const englishToItalian = Object.fromEntries(
     Object.values(routes).map(route => [route.en, route.it])
   );
   const italianToEnglish = Object.fromEntries(
     Object.values(routes).map(route => [route.it, route.en])
   );
+  const preferenceKey = "oldpcguide-language";
+  const isLanguage = value => value === "it" || value === "en";
+
+  function normalizePath(path) {
+    path = path.replace(/index\.html$/i, "");
+    if (path === "" || path === "/") return "/";
+    if (path === "/it") return "/it/";
+    if (!path.endsWith("/") && (englishToItalian[path + "/"] || italianToEnglish[path + "/"])) {
+      path += "/";
+    }
+    return path;
+  }
+
+  function routeForLanguage(path, language) {
+    if (language === "it") return englishToItalian[path] || path;
+    return italianToEnglish[path] || path;
+  }
+
+  function savePreference(language) {
+    if (isLanguage(language)) window.sessionStorage.setItem(preferenceKey, language);
+  }
+
+  function cleanUrl(path, search, hash) {
+    return path + search + hash;
+  }
 
   const url = new URL(window.location.href);
   const requested = url.searchParams.get("lang");
-  const manualLanguage = requested === "it" || requested === "en" ? requested : null;
-  if (requested !== null && !manualLanguage) url.searchParams.delete("lang");
-
-  const browserLanguage = (window.navigator.languages && window.navigator.languages[0])
-    || window.navigator.language
-    || "en";
-  const desired = manualLanguage || (/^it(?:-|$)/i.test(browserLanguage) ? "it" : "en");
-
-  let path = url.pathname.replace(/index\.html$/i, "");
-  if (path === "") path = "/";
-  if (path === "/it") path = "/it/";
-  if (!path.endsWith("/") && (englishToItalian[path + "/"] || italianToEnglish[path + "/"])) {
-    path += "/";
+  const requestedLanguage = isLanguage(requested) ? requested : null;
+  if (url.searchParams.has("lang")) {
+    url.searchParams.delete("lang");
+    if (requestedLanguage) {
+      savePreference(requestedLanguage);
+      const currentPath = normalizePath(url.pathname);
+      const targetPath = routeForLanguage(currentPath, requestedLanguage);
+      if (targetPath !== currentPath) {
+        window.location.replace(cleanUrl(targetPath, url.search, url.hash));
+        return;
+      }
+    }
+    window.history.replaceState(null, "", cleanUrl(url.pathname, url.search, url.hash));
   }
 
-  const currentIsItalian = /^\/it(?:\/|$)/i.test(path);
-  const targetPath = desired === "it"
-    ? (currentIsItalian ? path : englishToItalian[path])
-    : (currentIsItalian ? italianToEnglish[path] : path);
+  let preferredLanguage = requestedLanguage || window.sessionStorage.getItem(preferenceKey);
+  const currentPath = normalizePath(url.pathname);
+  const isItalianPath = /^\/it(?:\/|$)/i.test(currentPath);
 
-  if (targetPath && targetPath !== url.pathname) {
-    window.location.replace(targetPath + url.search + url.hash);
+  if (!requestedLanguage && currentPath !== "/") {
+    const pathLanguage = isItalianPath ? "it"
+      : englishToItalian[currentPath] ? "en"
+      : null;
+    if (pathLanguage) preferredLanguage = pathLanguage;
+  }
+  if (preferredLanguage && (requestedLanguage || currentPath !== "/")) {
+    savePreference(preferredLanguage);
+  }
+
+  if (!preferredLanguage && currentPath === "/") {
+    const browserLanguage = (window.navigator.languages && window.navigator.languages[0])
+      || window.navigator.language
+      || "en";
+    preferredLanguage = /^it(?:-|$)/i.test(browserLanguage) ? "it" : "en";
+    savePreference(preferredLanguage);
+  }
+
+  if (currentPath === "/" && preferredLanguage === "it") {
+    window.location.replace("/it/" + url.search + url.hash);
     return;
   }
 
-  if (requested !== null && !manualLanguage) {
-    window.history.replaceState(null, "", url.pathname + url.search + url.hash);
+  function localizeAnchor(anchor) {
+    if (!anchor || anchor.hasAttribute("hreflang")) return;
+    const destination = new URL(anchor.href, window.location.href);
+    if (destination.origin !== window.location.origin) return;
+
+    destination.searchParams.delete("lang");
+    const destinationPath = normalizePath(destination.pathname);
+    if (destinationPath === currentPath && destination.hash) {
+      anchor.href = cleanUrl(destinationPath, destination.search, destination.hash);
+      return;
+    }
+    destination.pathname = routeForLanguage(destinationPath, preferredLanguage);
+    anchor.href = cleanUrl(destination.pathname, destination.search, destination.hash);
   }
 
-  if (manualLanguage && typeof document !== "undefined") {
-    function addManualLanguage(anchor) {
-      if (!anchor || anchor.hasAttribute("hreflang")) return;
-      const destination = new URL(anchor.href, window.location.href);
-      if (destination.origin !== window.location.origin || destination.searchParams.has("lang")) return;
-      if (destination.pathname === url.pathname && destination.hash) return;
-      destination.searchParams.set("lang", manualLanguage);
-      anchor.href = destination.href;
-    }
-
-    document.addEventListener("DOMContentLoaded", function () {
-      document.querySelectorAll("a[href]").forEach(addManualLanguage);
-    }, { once: true });
-
-    function preserveManualLanguage(event) {
-      const target = event.target;
-      addManualLanguage(target && typeof target.closest === "function"
-        ? target.closest("a[href]")
-        : null);
-    }
-
-    document.addEventListener("pointerdown", preserveManualLanguage, true);
-    document.addEventListener("click", preserveManualLanguage, true);
-    document.addEventListener("auxclick", preserveManualLanguage, true);
+  function localizeLinks() {
+    document.querySelectorAll("a[href]").forEach(localizeAnchor);
   }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", localizeLinks, { once: true });
+  } else {
+    localizeLinks();
+  }
+
+  document.addEventListener("click", function (event) {
+    const anchor = event.target && event.target.closest
+      ? event.target.closest("a[href][hreflang]")
+      : null;
+    if (!anchor) return;
+    const language = anchor.getAttribute("hreflang");
+    const destination = new URL(anchor.href, window.location.href);
+    if (isLanguage(language) && destination.origin === window.location.origin) {
+      savePreference(language);
+    }
+  }, true);
 })();
